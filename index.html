@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sub Plans — Engineering & Design</title>
+  <style>
+    :root {
+      --navy:       #1E3057;
+      --white:      #FFFFFF;
+      --light-gray: #F0F0F0;
+      --gold:       #C79756;
+      --brown:      #906841;
+      --d1:         #2D7A4F;
+      --d2:         #C45E1A;
+      --d3:         #2558A0;
+      --d4:         #7A3080;
+      --d5:         #C79756;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--light-gray);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 48px 32px 40px;
+      text-align: center;
+    }
+
+    header .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header .subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.05em;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .grade-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--navy);
+      display: block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .grade-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.13);
+    }
+
+    .card-header {
+      padding: 18px 22px 14px;
+      color: var(--white);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .card-header .grade-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .card-body {
+      padding: 18px 22px 20px;
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: rgba(30,48,87,0.72);
+      margin-bottom: 16px;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-group { display: flex; gap: 8px; }
+
+    .tag {
+      background: var(--light-gray);
+      color: rgba(30,48,87,0.6);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .open-arrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(30,48,87,0.35);
+      transition: color 0.18s;
+    }
+
+    .grade-card:hover .open-arrow { color: var(--navy); }
+
+    .k  .card-header { background: var(--d4); }
+    .g1 .card-header { background: var(--d1); }
+    .g2 .card-header { background: var(--d2); }
+    .g3 .card-header { background: var(--d3); }
+
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Kamehameha Schools · Engineering & Design</p>
+    <h1>Unit Plans</h1>
+    <p class="subtitle">Engineering &amp; Design · Grades K – 3</p>
+  </header>
+
+  <main>
+    <p class="section-eyebrow">Current Units</p>
+
+    <div class="grade-grid">
+
+      <a href="K_-_scratch-jr-kindergarten.html" class="grade-card k">
+        <div class="card-header">
+          <div>
+            <p class="grade-label">Kindergarten</p>
+            <h2>Scratch Jr</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Block-based coding through guided play. Students explore sequencing and basic animation to bring characters to life on screen.</p>
+          <div class="card-tags">
+            <div class="tag-group">
+              <span class="tag">Coding</span>
+              <span class="tag">iPad</span>
+            </div>
+            <span class="open-arrow">Explore unit →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="1_-_mokupuni-unit.html" class="grade-card g1">
+        <div class="card-header">
+          <div>
+            <p class="grade-label">1st Grade</p>
+            <h2>Mokupuni</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Place-based design connecting Hawaiian island ecosystems to engineering. Students explore ahupuaʻa and environmental stewardship.</p>
+          <div class="card-tags">
+            <div class="tag-group">
+              <span class="tag">Design</span>
+              <span class="tag">Culture</span>
+            </div>
+            <span class="open-arrow">Explore unit →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="2_-_scratch-2nd-grade-unit4.html" class="grade-card g2">
+        <div class="card-header">
+          <div>
+            <p class="grade-label">2nd Grade</p>
+            <h2>Scratch — Creative Expression</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Students build interactive stories and animations using Scratch, applying the Create. Test. Improve. cycle to their projects.</p>
+          <div class="card-tags">
+            <div class="tag-group">
+              <span class="tag">Coding</span>
+              <span class="tag">Art</span>
+            </div>
+            <span class="open-arrow">Explore unit →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="3_-_game-design-unit.html" class="grade-card g3">
+        <div class="card-header">
+          <div>
+            <p class="grade-label">3rd Grade</p>
+            <h2>Pāʻani Palapala</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Students design and prototype their own games, applying iterative design thinking alongside Hawaiian language and cultural concepts.</p>
+          <div class="card-tags">
+            <div class="tag-group">
+              <span class="tag">Game Design</span>
+              <span class="tag">ʻŌlelo</span>
+            </div>
+            <span class="open-arrow">Explore unit →</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>Engineering &amp; Design · E Ola! · Sub Plans</footer>
+
+</body>
+</html>

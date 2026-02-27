@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pāʻani Palapala — 3rd Grade Unit Plan</title>
+    <style>
+        :root {
+            --navy: #1E3057;
+            --white: #FFFFFF;
+            --light-gray: #F0F0F0;
+            --gold: #C79756;
+            --brown: #906841;
+            --d1: #2D5A3D;
+            --d2: #1E3057;
+            --d3: #7A3B1E;
+            --d4: #4A3066;
+            --d5: #C79756;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* ===== VIEW TOGGLE ===== */
+        .view-toggle {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .toggle-btn {
+            padding: 7px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--white);
+            color: var(--navy);
+            border-color: var(--white);
+        }
+
+        /* ===== TEACHER VIEW ===== */
+        #teacher-view { display: block; }
+        #student-view { display: none; }
+
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 48px 32px 40px;
+            text-align: center;
+        }
+
+        header .eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 0.05em;
+        }
+
+        .meta-bar {
+            background: var(--d1);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 16px 32px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item { text-align: center; }
+
+        .meta-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .meta-value { font-size: 0.9rem; font-weight: 600; }
+
+        .overview {
+            max-width: 760px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .overview p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--navy);
+            opacity: 0.85;
+        }
+
+        .day-nav {
+            max-width: 900px;
+            margin: 0 auto 32px;
+            padding: 0 24px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .day-nav a {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--white);
+            transition: opacity 0.15s;
+        }
+
+        .day-nav a:hover { opacity: 0.8; }
+        .nav-d1 { background: var(--d1); }
+        .nav-d2 { background: var(--d2); }
+        .nav-d3 { background: var(--d3); }
+        .nav-d4 { background: var(--d4); }
+        .nav-d5 { background: var(--d5); color: var(--navy) !important; }
+
+        .days-container {
+            max-width: 900px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .day-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 14px rgba(30,48,87,0.09);
+        }
+
+        .day-header {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+        }
+
+        .day-sidebar {
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+        }
+
+        .day-number {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .day-hawaiian {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .day-english {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.65);
+            font-style: italic;
+        }
+
+        .day-title-block {
+            padding: 28px 32px;
+            border-left: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .day-title-block h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .day-summary {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--navy);
+            opacity: 0.75;
+        }
+
+        .day-expanded {
+            border-top: 1px solid var(--light-gray);
+            padding: 28px 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .steps-list li {
+            counter-increment: steps;
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--navy);
+            opacity: 0.85;
+        }
+
+        .steps-list li::before {
+            content: counter(steps);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-top: 2px;
+        }
+
+        .tip-box {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+
+        .tip-box p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        .tip-box strong { opacity: 1; }
+
+        .teacher-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: background 0.15s;
+        }
+        .teacher-link-btn:hover { background: #e0e0e0; }
+
+        /* Day color theming */
+        .day-1 .day-sidebar { background: var(--d1); }
+        .day-1 .section-label { color: var(--d1); }
+        .day-1 .steps-list li::before { background: var(--d1); }
+
+        .day-2 .day-sidebar { background: var(--d2); }
+        .day-2 .section-label { color: var(--d2); }
+        .day-2 .steps-list li::before { background: var(--d2); }
+
+        .day-3 .day-sidebar { background: var(--d3); }
+        .day-3 .section-label { color: var(--d3); }
+        .day-3 .steps-list li::before { background: var(--d3); }
+
+        .day-4 .day-sidebar { background: var(--d4); }
+        .day-4 .section-label { color: var(--d4); }
+        .day-4 .steps-list li::before { background: var(--d4); }
+
+        .day-5 .day-sidebar { background: var(--d5); }
+        .day-5 .day-sidebar .day-hawaiian,
+        .day-5 .day-sidebar .day-number,
+        .day-5 .day-sidebar .day-english { color: var(--navy); }
+        .day-5 .section-label { color: var(--brown); }
+        .day-5 .steps-list li::before { background: var(--d5); color: var(--navy); }
+
+        .notes-section {
+            max-width: 900px;
+            margin: 0 auto 64px;
+            padding: 0 24px;
+        }
+
+        .notes-section h2 {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--navy);
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .note-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(30,48,87,0.06);
+        }
+
+        .note-card h3 {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .note-card p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== FIVE RULES ===== */
+        .five-rules-section {
+            max-width: 900px;
+            margin: 0 auto 36px;
+            padding: 0 24px;
+        }
+
+        .five-rules-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--navy);
+            opacity: 0.45;
+            margin-bottom: 14px;
+        }
+
+        .five-rules-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .rule-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 18px 16px;
+            box-shadow: 0 2px 10px rgba(30,48,87,0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .rule-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .rule-num {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--navy);
+            opacity: 0.2;
+        }
+
+        .rule-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.3;
+            margin-top: 4px;
+        }
+
+        .rule-detail {
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: var(--navy);
+            opacity: 0.6;
+        }
+
+        /* ===== STUDENT VIEW ===== */
+        #student-view { min-height: 100vh; }
+
+        .slide-deck { display: flex; flex-direction: column; }
+
+        .slide-day-tabs {
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+        }
+
+        .slide-day-tab {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .slide-day-tab.active,
+        .slide-day-tab:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .slide-stage {
+            flex: 1;
+            min-height: calc(100vh - 120px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px 80px;
+            position: relative;
+            transition: background 0.4s ease;
+        }
+
+        .stage-d1 { background: var(--d1); }
+        .stage-d2 { background: var(--d2); }
+        .stage-d3 { background: var(--d3); }
+        .stage-d4 { background: var(--d4); }
+        .stage-d5 { background: var(--d5); }
+
+        .slide-day-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 8px;
+        }
+
+        .stage-d5 .slide-day-label { color: rgba(0,0,0,0.4); }
+
+        .slide-hawaiian {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .stage-d5 .slide-hawaiian { color: var(--navy); }
+
+        .slide-english {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.55);
+            font-style: italic;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .stage-d5 .slide-english { color: rgba(0,0,0,0.45); }
+
+        .slide-content {
+            max-width: 680px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .slide-prompt .prompt-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .stage-d5 .prompt-text { color: var(--navy); }
+
+        .slide-prompt .prompt-sub {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.65;
+        }
+
+        .stage-d5 .prompt-sub { color: rgba(0,0,0,0.55); }
+
+        .slide-tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 28px;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.45);
+            border-radius: 50px;
+            padding: 14px 28px;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            transition: background 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .slide-tool-btn:hover { background: rgba(255,255,255,0.28); }
+
+        .tool-btn-icon {
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .slide-nav {
+            position: absolute;
+            bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .slide-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .stage-d5 .slide-arrow {
+            border-color: rgba(0,0,0,0.2);
+            color: rgba(0,0,0,0.5);
+        }
+
+        .slide-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.2); }
+        .slide-arrow:disabled { opacity: 0.25; cursor: default; }
+
+        .slide-counter {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .stage-d5 .slide-counter { color: rgba(0,0,0,0.35); }
+    </style>
+</head>
+<body>
+
+<!-- ===== VIEW TOGGLE ===== -->
+<div class="view-toggle">
+    <button class="toggle-btn active" onclick="setView('teacher')">Teacher View</button>
+    <button class="toggle-btn" onclick="setView('student')">Student View</button>
+</div>
+
+
+<!-- ===== TEACHER VIEW ===== -->
+<div id="teacher-view">
+
+    <header>
+        <div class="eyebrow">3rd Grade · Engineering & Design · Unit Plan</div>
+        <h1>Pāʻani Palapala</h1>
+        <div class="subtitle">A Board Game Design Unit · 5 Sessions</div>
+    </header>
+
+    <div class="meta-bar">
+        <div class="meta-item">
+            <span class="meta-label">Grade</span>
+            <span class="meta-value">3rd Grade</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Sessions</span>
+            <span class="meta-value">5 × 30 min</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Materials</span>
+            <span class="meta-value">Paper · Cards · Markers · Tokens</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Prior Work</span>
+            <span class="meta-value">Kelp Highway intro · Live Game Designer</span>
+        </div>
+    </div>
+
+    <div class="overview">
+        <p>Students already know that games have a <strong>theme</strong>, <strong>mechanics</strong>, and <strong>art</strong>. They've seen the five rules of fun games and explored concepts with the Live Game Designer tool. Now they go deeper — choosing a mechanic that gives players real decisions, building a playable prototype, and improving it based on feedback from real players. This unit is the <em>Create. Test. Improve.</em> cycle made visible. The key constraint throughout: <strong>no roll-and-move.</strong> Every game must give players a genuine choice.</p>
+    </div>
+
+    <div class="five-rules-section">
+        <div class="five-rules-label">Five Rules of Fun Games</div>
+        <div class="five-rules-grid">
+            <div class="rule-card">
+                <span class="rule-icon">🎮</span>
+                <span class="rule-num">1</span>
+                <p class="rule-title">Everyone Gets to Play</p>
+                <p class="rule-detail">Every player does something on every turn. No waiting to roll a 6 before you can start.</p>
+            </div>
+            <div class="rule-card">
+                <span class="rule-icon">🤔</span>
+                <span class="rule-num">2</span>
+                <p class="rule-title">Give Players Real Choices</p>
+                <p class="rule-detail">Players decide something meaningful each turn. Roll-and-move gives no decisions — that's the bar to clear.</p>
+            </div>
+            <div class="rule-card">
+                <span class="rule-icon">⏸️</span>
+                <span class="rule-num">3</span>
+                <p class="rule-title">Don't Make Players Sit Out</p>
+                <p class="rule-detail">Skip-a-turn is only okay if it's brief. If someone is watching while everyone else plays, the game is broken.</p>
+            </div>
+            <div class="rule-card">
+                <span class="rule-icon">😊</span>
+                <span class="rule-num">4</span>
+                <p class="rule-title">Fun Even When Losing</p>
+                <p class="rule-detail">Players in last place go first. Keep scores close. A player who's behind should still think they can win.</p>
+            </div>
+            <div class="rule-card">
+                <span class="rule-icon">➡️</span>
+                <span class="rule-num">5</span>
+                <p class="rule-title">Keep Moving Forward</p>
+                <p class="rule-detail">Avoid cards that send players back to start. Everyone should feel progress — even when things go wrong.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="day-nav">
+        <a href="#day1" class="nav-d1">Day 1 · Koho</a>
+        <a href="#day2" class="nav-d2">Day 2 · Aʻo</a>
+        <a href="#day3" class="nav-d3">Day 3 · Hoʻāʻo</a>
+        <a href="#day4" class="nav-d4">Day 4 · Hoʻololi</a>
+        <a href="#day5" class="nav-d5">Day 5 · Hoʻike</a>
+    </div>
+
+    <div class="days-container">
+
+        <!-- DAY 1 -->
+        <div class="day-card day-1" id="day1">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">Day 1</span>
+                    <span class="day-hawaiian">Koho</span>
+                    <span class="day-english">Choose</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>We Choose</h3>
+                    <p class="day-summary">Students revisit their Live Game Designer concept — or start fresh — and commit to a mechanic that gives players real decisions. The session ends with every student able to answer: "What does the player actually do on their turn?"</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Open the Live Game Designer on the projector. Run 3–4 options as a class — read each one aloud and ask: "Does this feel like a game you'd want to play? What's interesting about it?" Students are warming up their design instincts, not committing yet.</li>
+                        <li>Students open the Live Game Designer on their own devices and run a few combinations. Tell them to screenshot or jot down any idea that catches their attention — they're looking for a spark, not a final answer.</li>
+                        <li>Introduce four mechanic options with a 30-second physical demo of each: "Hand of Cards" (hold a few, pick one to play), "Spend Resources" (collect things, spend them for actions), "Push Your Luck" (keep drawing or stop — when do you quit?), and "Place and Claim" (put tokens on a board to hold spaces).</li>
+                        <li>Students choose a mechanic and write it at the top of their paper. If combining two, they must say what a player does on their turn in one sentence.</li>
+                        <li>Students sketch their concept: theme, what they do on their turn, and how to win. Circulate and ask: "What decision does the player make?" Keep asking until every student can answer out loud.</li>
+                        <li>Close with a partner pitch: "My game is called ___. Players ___ each turn. You win by ___." Saying it out loud helps students notice gaps before building begins.</li>
+                    </ol>
+                    <a href="https://kumujacoby.github.io/livegamedesigner/" target="_blank" class="teacher-link-btn">↗ Open Live Game Designer</a>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The "what do you do on your turn?" test.</strong> If a student can't answer in one sentence, the mechanic isn't defined yet. This is the most important question of the whole unit.</p></div>
+                    <div class="tip-box"><p><strong>Push Your Luck fits the Kelp Highway perfectly.</strong> "You're traveling and draw ocean event cards — do you keep going or make camp?" Theme and mechanic align naturally.</p></div>
+                    <div class="tip-box"><p><strong>Let them have any theme.</strong> Your job today is mechanic clarity only. A game about cats using hand-of-cards is just fine.</p></div>
+                    <div class="tip-box"><p><strong>If a student wants roll-and-move,</strong> ask "what would you add so the player gets to choose something?" Often they'll land on "roll, then choose which direction" — that's actually a real improvement.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="day-card day-2" id="day2">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">Day 2</span>
+                    <span class="day-hawaiian">Aʻo</span>
+                    <span class="day-english">Teach / Learn</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>We Document</h3>
+                    <p class="day-summary">Before students design their own game, they have to understand how rules work. Students pick a game they already know — tic tac toe, jan ken po, numbers, ish — and write a rule sheet clear enough that a stranger could play it without any help.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Open with a quick demo: play one round of jan ken po with a student, then ask the class: "Could you write down every rule for that game — all of them — in two minutes?" Let students try on paper. Read a few aloud. Are they complete? What's missing?</li>
+                        <li>Introduce the challenge: "Pick a game you already know well. Your job is to write the rules so clearly that someone who has never heard of it could pick up your sheet and play." Give a short list of options — tic tac toe, jan ken po, numbers, ish, four in a row, checkers — or let students choose their own.</li>
+                        <li>Students write their rule sheets independently. Encourage a structure: Goal (how do you win?), Setup (what do you need, how do you start?), On your turn (what can you do?), How it ends (what makes the game stop?).</li>
+                        <li>Partner test: swap rule sheets with someone who chose a different game. That partner tries to play using only the written rules — no verbal explanation allowed. The writer watches silently and notes what gets skipped, misread, or assumed.</li>
+                        <li>Debrief as a class: "What was hardest to explain? What did your partner do that you didn't expect?" Surface the key insight: rules that live in your head feel obvious — writing them down reveals everything you were taking for granted.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The point is not the rule sheet — it's the thinking behind it.</strong> Students who struggle to write jan ken po rules are discovering exactly what makes game design hard: what seems obvious to the designer isn't obvious to anyone else.</p></div>
+                    <div class="tip-box"><p><strong>Jan ken po is the best starter game.</strong> Everyone knows it, it has almost no equipment, and it still has surprising gaps when students try to write it (what happens on a tie? who goes first? how many rounds?). Start there if students are stuck.</p></div>
+                    <div class="tip-box"><p><strong>The silent partner test is essential.</strong> Without it, students will assume their rules are clear. The moment a partner misreads something is the moment the lesson lands.</p></div>
+                    <div class="tip-box"><p><strong>Connect forward explicitly.</strong> At the close, say: "Next session you're going to design your own game. The rule sheet you write then will go through the same test — except now you know what that feels like from both sides."</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="day-card day-3" id="day3">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">Day 3</span>
+                    <span class="day-hawaiian">Hoʻāʻo</span>
+                    <span class="day-english">Try / Test</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>We Test</h3>
+                    <p class="day-summary">Students swap games and play someone else's design. The designer's job is to watch and listen, not explain. Confusion is information. When something breaks, that's not failure — that's a finding.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Introduce the two roles: Designer and Playtester. Designers set up their game, hand over the rules card, and step back. They may not speak unless asked a yes/no question. Playtesters figure it out from the rules alone — like a real player who bought the game at a store.</li>
+                        <li>Pair students and swap games. Playtesters play for 12 minutes. Designers sit nearby and watch silently, noting: Where did they get confused? What did they try that I didn't expect? What moment looked most fun?</li>
+                        <li>After 12 minutes, playtesters fill out a feedback card: "I understood how to ___ . I got confused when ___ . My favorite moment was ___ ." Three minutes. Keep it specific.</li>
+                        <li>Pairs share feedback face-to-face for 3–4 minutes. Designers listen first, ask one follow-up question, then say thank you. No defending, no explaining — just receiving.</li>
+                        <li>Close as a class: "What's one thing you learned about your game today that you couldn't have learned just by looking at it?" Take 4–5 responses. Name the pattern: you only find out if a game works by playing it.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>Hold the silent designer rule.</strong> Designers will want to jump in and explain. "If they're confused, that means the rules need to change — not that they need more help."</p></div>
+                    <div class="tip-box"><p><strong>If the game breaks immediately,</strong> that's perfect data. Ask the designer: "What's the first rule you'd change?" The faster the break, the faster the learning.</p></div>
+                    <div class="tip-box"><p><strong>Watch for deflection in feedback.</strong> Students may say "I liked it" to be nice. Prompt: "What's a moment when you weren't sure what to do?" Everyone has at least one.</p></div>
+                    <div class="tip-box"><p><strong>Keep the energy up.</strong> Confusion and noise mean people are actually playing. Calm, quiet playtesting usually means students are going through the motions.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 4 -->
+        <div class="day-card day-4" id="day4">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">Day 4</span>
+                    <span class="day-hawaiian">Hoʻololi</span>
+                    <span class="day-english">Revise / Change</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>We Fix</h3>
+                    <p class="day-summary">Students return to their designs with fresh eyes and a list of findings. Today they make their most important fix — not all of them, just the one that matters most. Then they re-test the fix before Day 5.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Students read their Day 3 feedback card quietly. Ask: "Circle the one thing you most want to fix. Not two — one." Give 2 minutes. Help students prioritize: fixing everything at once usually breaks something else.</li>
+                        <li>Introduce the fix hypothesis: before changing anything, students say or write: "I think the problem is ___, so I'm going to try ___." Naming the problem before changing things is the whole move.</li>
+                        <li>Students revise for 15 minutes. Changes can be: rewriting a rule, removing a rule, adding a card, changing how you win, or adjusting the board layout. Circulate: "What are you changing and why?"</li>
+                        <li>With 8 minutes left, re-pair students for a quick re-test. Same partner from Day 3 if possible. Did the fix work? Playtester tries the specific thing that was broken.</li>
+                        <li>Close by naming the cycle: "You created, you tested, you improved. That's the whole loop. Next session you show what you made to people who've never seen it."</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>Hoʻololi means to change or revise.</strong> If the moment feels right, name it: "When you fix something in your game, you're practicing hoʻololi — changing it to work better for the people who will play it."</p></div>
+                    <div class="tip-box"><p><strong>One fix only.</strong> Students who try to fix everything will have a broken game by Day 5. "What confused people most? Fix that first. Everything else waits."</p></div>
+                    <div class="tip-box"><p><strong>The re-test is essential.</strong> Without it, students don't know if their fix worked. Eight minutes is enough for one short play of the changed section. Don't skip it.</p></div>
+                    <div class="tip-box"><p><strong>Some games won't be fixed.</strong> That's real. "You found the real problem. That's actually a win — you know what to build next time."</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 5 -->
+        <div class="day-card day-5" id="day5">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">Day 5</span>
+                    <span class="day-hawaiian">Hoʻike</span>
+                    <span class="day-english">Show / Demonstrate</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>We Share</h3>
+                    <p class="day-summary">Games spread around the room. Students rotate in pairs, playing a few minutes of each game and leaving a note behind. Designers sit with their game for one rotation. The session closes with a whole-class reflection on what it means to make something for other people.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Set up games around the room. Each station has the game, the rules card, and 2 sticky notes nearby. Tell students: "Today everyone is both a designer and a player."</li>
+                        <li>First rotation (5–6 min): designers stay at their own station and play with visitors. This is the one moment they get to be present with their work — protect it.</li>
+                        <li>Rotations 2 and 3 (5–6 min each): designers rotate as players. At each station, try to play using the rules card only. Before leaving, write two sticky notes — one thing you liked, one question you had.</li>
+                        <li>Students return to their own station and read the sticky notes left by visitors. Two minutes of quiet reflection: what did people like? What confused them?</li>
+                        <li>Close with three questions: "What's something from another game you thought was a great idea?" Then: "What's the hardest thing about making a game for someone else?" Finally: "If you had one more day, what would you do?"</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The first rotation matters most.</strong> Designers rarely get to watch people play while they're present. Keep it structured so they're observing, not just explaining.</p></div>
+                    <div class="tip-box"><p><strong>Sticky notes beat verbal feedback.</strong> Written notes give designers something to take with them. Even one specific note is worth more than ten polite comments.</p></div>
+                    <div class="tip-box"><p><strong>"What would you do next?" is the real close.</strong> Students who can answer this have already started their next design. Worth spending real time on.</p></div>
+                    <div class="tip-box"><p><strong>Connect to Scratch.</strong> If students will build digital games this year, plant the seed now: "What would your game look like on a screen instead of a table?"</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end days-container -->
+
+    <div class="notes-section">
+        <h2>Facilitation Notes</h2>
+        <div class="notes-grid">
+            <div class="note-card">
+                <h3>On the No Roll-and-Move Rule</h3>
+                <p>Don't announce it as a ban — frame it as a design challenge. "We already know how dice movement works. Let's try something harder." Students who push back can be redirected: "What decision does the player make on that turn?"</p>
+            </div>
+            <div class="note-card">
+                <h3>On the Live Game Designer Connection</h3>
+                <p>Some students will return to their generated concept and love it. Others will find it too random for this unit's constraints. Both are valid. The tool was generative — this unit is refining. They don't need to carry the same idea forward.</p>
+            </div>
+            <div class="note-card">
+                <h3>On Create. Test. Improve.</h3>
+                <p>This unit is the cycle made visible: Day 1–2 = Create. Day 3 = Test. Day 4 = Improve. Day 5 = Test again, then reflect. Name the cycle explicitly at the close of Day 4 so students understand what the Day 5 share is actually for.</p>
+            </div>
+            <div class="note-card">
+                <h3>On Games That Don't Work by Day 5</h3>
+                <p>Some games will still be broken on the last day. Name it honestly: finding a real design problem in five sessions is not failure — it's the beginning of a second, better game. Students who know exactly what's wrong learned the most.</p>
+            </div>
+            <div class="note-card">
+                <h3>On ʻŌlelo Hawaiʻi</h3>
+                <p>The day titles carry meaning beyond decoration. Hoʻololi means to change or revise — connecting the idea of iteration to something intentional and purposeful. Bring it lightly: "When you fix your game, you're practicing hoʻololi — changing it to work better for the people who will play it."</p>
+            </div>
+            <div class="note-card">
+                <h3>On the Connection to Scratch</h3>
+                <p>Students who have physically playtested a mechanic, watched it break, and fixed it will approach Scratch game design with far more intentionality. Consider keeping prototypes until the Scratch unit begins and asking students to reference them.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>Engineering & Design · E Ola! · Quarter Plan</footer>
+
+</div><!-- end teacher-view -->
+
+
+<!-- ===== STUDENT VIEW ===== -->
+<div id="student-view">
+
+    <div class="slide-deck">
+        <div class="slide-day-tabs">
+            <button class="slide-day-tab active" onclick="goToDay(1)">Day 1 · Koho</button>
+            <button class="slide-day-tab" onclick="goToDay(2)">Day 2 · Aʻo</button>
+            <button class="slide-day-tab" onclick="goToDay(3)">Day 3 · Hoʻāʻo</button>
+            <button class="slide-day-tab" onclick="goToDay(4)">Day 4 · Hoʻololi</button>
+            <button class="slide-day-tab" onclick="goToDay(5)">Day 5 · Hoʻike</button>
+        </div>
+
+        <div class="slide-stage stage-d1" id="slide-stage">
+            <div class="slide-day-label" id="slide-day-label">Day 1</div>
+            <div class="slide-hawaiian" id="slide-hawaiian">Koho</div>
+            <div class="slide-english" id="slide-english">Choose</div>
+
+            <div class="slide-content" id="slide-content">
+                <!-- prompts injected by JS -->
+            </div>
+
+            <div class="slide-nav">
+                <button class="slide-arrow" id="btn-prev" onclick="changeSlide(-1)">←</button>
+                <span class="slide-counter" id="slide-counter">1 / 5</span>
+                <button class="slide-arrow" id="btn-next" onclick="changeSlide(1)">→</button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end student-view -->
+
+<script>
+    // ===== VIEW TOGGLE =====
+    function setView(view) {
+        document.getElementById('teacher-view').style.display = view === 'teacher' ? 'block' : 'none';
+        document.getElementById('student-view').style.display = view === 'student' ? 'block' : 'none';
+        document.querySelectorAll('.toggle-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', (view === 'teacher' && i === 0) || (view === 'student' && i === 1));
+        });
+        if (view === 'student') renderSlide();
+    }
+
+    // ===== SLIDE DATA =====
+    const days = [
+        {
+            number: 1,
+            hawaiian: 'Koho',
+            english: 'Choose',
+            stageClass: 'stage-d1',
+            prompts: [
+                {
+                    text: 'Open the Live Game Designer.',
+                    sub: 'Go to kumujacoby.github.io/livegamedesigner — run a few options. Screenshot or write down anything that sparks an idea.',
+                    link: { url: 'https://kumujacoby.github.io/livegamedesigner/', label: 'Open Live Game Designer' }
+                },
+                {
+                    text: 'What did you get? Would you use it — or start fresh?',
+                    sub: 'Look at what the generator gave you. Is there something interesting there? Or do you have your own idea already?'
+                },
+                {
+                    text: 'Four mechanics to choose from.',
+                    sub: 'Hand of Cards · Spend Resources · Push Your Luck · Place and Claim. Which one fits your idea?'
+                },
+                {
+                    text: 'What does the player actually DO on their turn?',
+                    sub: 'This is the most important question in game design. Can you answer it in one sentence?'
+                },
+                {
+                    text: 'Sketch your game concept.',
+                    sub: 'Theme, what you do on your turn, and how you win. If you can draw it and say it, you\'re ready to build.'
+                },
+                {
+                    text: 'Pitch it to your partner.',
+                    sub: '"My game is called ___. Players ___ each turn. You win by ___." Say it out loud — that\'s how you know it\'s real.'
+                }
+            ]
+        },
+        {
+            number: 2,
+            hawaiian: 'Aʻo',
+            english: 'Teach / Learn',
+            stageClass: 'stage-d2',
+            prompts: [
+                {
+                    text: 'Pick a game you already know.',
+                    sub: 'Tic tac toe. Jan ken po. Numbers. Ish. Four in a row. Pick one you know well enough to teach.'
+                },
+                {
+                    text: 'Write the rules — all of them.',
+                    sub: 'Goal: how do you win? Setup: what do you need? On your turn: what can you do? How it ends: what stops the game?'
+                },
+                {
+                    text: 'Swap with a partner who chose a different game.',
+                    sub: 'They use only your rule sheet — no explanation. Watch silently. What do they skip? What confuses them?'
+                },
+                {
+                    text: 'What did you forget to write down?',
+                    sub: 'What felt obvious to you that wasn\'t obvious to them? That gap is the hardest part of game design.'
+                },
+                {
+                    text: 'Rules that live in your head feel clear.',
+                    sub: 'Writing them down shows you everything you were taking for granted. Next session, you design your own.'
+                }
+            ]
+        },
+        {
+            number: 3,
+            hawaiian: 'Hoʻāʻo',
+            english: 'Try / Test',
+            stageClass: 'stage-d3',
+            prompts: [
+                {
+                    text: 'Two roles today: Designer and Playtester.',
+                    sub: 'Designers: set up your game and hand over the rules card. Then step back. You may not explain — only yes or no if asked.'
+                },
+                {
+                    text: 'Playtesters: figure it out from the rules.',
+                    sub: 'Pretend you bought this game at a store. The designer isn\'t there to help. Use only what\'s on the card.'
+                },
+                {
+                    text: 'Designers: watch and take notes.',
+                    sub: 'Where do they get confused? What do they try that you didn\'t expect? What moment looks most fun?'
+                },
+                {
+                    text: 'Fill out your feedback card.',
+                    sub: '"I understood how to ___ ." "I got confused when ___ ." "My favorite moment was ___ ." Be specific.'
+                },
+                {
+                    text: 'Share your feedback. Designers: listen first.',
+                    sub: 'Hear it out, ask one follow-up question, then say thank you. No defending. Confusion in your game is information, not criticism.'
+                }
+            ]
+        },
+        {
+            number: 4,
+            hawaiian: 'Hoʻololi',
+            english: 'Revise / Change',
+            stageClass: 'stage-d4',
+            prompts: [
+                {
+                    text: 'Read your feedback card.',
+                    sub: 'Circle the one thing you most want to fix. Not two — one. What confused people the most?'
+                },
+                {
+                    text: 'State your fix hypothesis.',
+                    sub: '"I think the problem is ___, so I\'m going to try ___." Say it out loud before you change anything.'
+                },
+                {
+                    text: 'Fix it.',
+                    sub: 'Rewrite a rule. Remove a rule. Add a card. Change how you win. Do the one thing that matters most.'
+                },
+                {
+                    text: 'Re-test with your partner.',
+                    sub: 'Try the specific thing that broke. Did the fix work? Watch carefully.'
+                },
+                {
+                    text: 'You created. You tested. You improved.',
+                    sub: 'That\'s the whole loop. Next session you show what you made to people who have never seen it.'
+                }
+            ]
+        },
+        {
+            number: 5,
+            hawaiian: 'Hoʻike',
+            english: 'Show / Demonstrate',
+            stageClass: 'stage-d5',
+            prompts: [
+                {
+                    text: 'Today everyone is both a designer and a player.',
+                    sub: 'First rotation: stay at your own game. Play with your visitors. Watch how they experience what you made.'
+                },
+                {
+                    text: 'Rotations 2 and 3: you\'re a player.',
+                    sub: 'Try each game using only the rules card. Before you leave, write two sticky notes — one thing you liked, one question you had.'
+                },
+                {
+                    text: 'Return to your station. Read your notes.',
+                    sub: 'What did people like? What confused them? Take two quiet minutes to read everything left for you.'
+                },
+                {
+                    text: 'What\'s something from another game you want to borrow?',
+                    sub: 'The best designers learn from each other. What idea did you see today that you\'d use in your next game?'
+                },
+                {
+                    text: 'If you had one more day, what would you do?',
+                    sub: 'You started with an idea. You built it. You broke it. You fixed it. You showed it. That\'s what designers do.'
+                }
+            ]
+        }
+    ];
+
+    let currentDay = 0;
+    let currentSlide = 0;
+
+    function goToDay(dayNum) {
+        currentDay = dayNum - 1;
+        currentSlide = 0;
+        document.querySelectorAll('.slide-day-tab').forEach((tab, i) => {
+            tab.classList.toggle('active', i === currentDay);
+        });
+        renderSlide();
+    }
+
+    function changeSlide(dir) {
+        const prompts = days[currentDay].prompts;
+        currentSlide = Math.max(0, Math.min(prompts.length - 1, currentSlide + dir));
+        renderSlide();
+    }
+
+    function renderSlide() {
+        const day = days[currentDay];
+        const prompts = day.prompts;
+        const prompt = prompts[currentSlide];
+
+        const stage = document.getElementById('slide-stage');
+        stage.className = 'slide-stage ' + day.stageClass;
+
+        document.getElementById('slide-day-label').textContent = 'Day ' + day.number;
+        document.getElementById('slide-hawaiian').textContent = day.hawaiian;
+        document.getElementById('slide-english').textContent = day.english;
+
+        document.getElementById('slide-content').innerHTML = `
+            <div class="slide-prompt active">
+                <p class="prompt-text">${prompt.text}</p>
+                <p class="prompt-sub">${prompt.sub}</p>
+                ${prompt.link ? `<a class="slide-tool-btn" href="${prompt.link.url}" target="_blank"><span class="tool-btn-icon">↗</span>${prompt.link.label}</a>` : ''}
+            </div>
+        `;
+
+        document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + prompts.length;
+        document.getElementById('btn-prev').disabled = currentSlide === 0;
+        document.getElementById('btn-next').disabled = currentSlide === prompts.length - 1;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('student-view').style.display !== 'none') {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+        }
+    });
+
+    renderSlide();
+</script>
+</body>
+</html>

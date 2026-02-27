@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch Jr — Kindergarten Unit 1</title>
+    <style>
+        :root {
+            --navy: #1E3057;
+            --white: #FFFFFF;
+            --light-gray: #F0F0F0;
+            --gold: #C79756;
+            --brown: #906841;
+            --d1: #2D7A4F;
+            --d2: #C45E1A;
+            --d3: #2558A0;
+            --d4: #7A3080;
+            --d5: #C79756;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        .view-toggle {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .toggle-btn {
+            padding: 7px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--white);
+            color: var(--navy);
+            border-color: var(--white);
+        }
+
+        #teacher-view { display: block; }
+        #student-view { display: none; }
+
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 48px 32px 40px;
+            text-align: center;
+        }
+
+        header .eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 0.05em;
+        }
+
+        .meta-bar {
+            background: var(--d1);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 16px 32px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item { text-align: center; }
+
+        .meta-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .meta-value { font-size: 0.9rem; font-weight: 600; }
+
+        .overview {
+            max-width: 760px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .overview p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--navy);
+            opacity: 0.85;
+        }
+
+        .day-nav {
+            max-width: 900px;
+            margin: 0 auto 32px;
+            padding: 0 24px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .day-nav a {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--white);
+            transition: opacity 0.15s;
+        }
+
+        .day-nav a:hover { opacity: 0.8; }
+        .nav-d1 { background: var(--d1); }
+        .nav-d2 { background: var(--d2); }
+        .nav-d3 { background: var(--d3); }
+        .nav-d4 { background: var(--d4); }
+        .nav-d5 { background: var(--d5); color: var(--navy) !important; }
+
+        .days-container {
+            max-width: 900px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .day-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 14px rgba(30,48,87,0.09);
+        }
+
+        .day-header {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+        }
+
+        .day-sidebar {
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+        }
+
+        .day-number {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .day-hawaiian {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .day-english {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.65);
+            font-style: italic;
+        }
+
+        .day-title-block {
+            padding: 28px 32px;
+            border-left: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .day-title-block h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .day-summary {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--navy);
+            opacity: 0.75;
+        }
+
+        .day-expanded {
+            border-top: 1px solid var(--light-gray);
+            padding: 28px 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .steps-list li {
+            counter-increment: steps;
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--navy);
+            opacity: 0.85;
+        }
+
+        .steps-list li::before {
+            content: counter(steps);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-top: 2px;
+        }
+
+        .tip-box {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+
+        .tip-box p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        .tip-box strong { opacity: 1; }
+
+        .day-1 .day-sidebar { background: var(--d1); }
+        .day-1 .section-label { color: var(--d1); }
+        .day-1 .steps-list li::before { background: var(--d1); }
+
+        .day-2 .day-sidebar { background: var(--d2); }
+        .day-2 .section-label { color: var(--d2); }
+        .day-2 .steps-list li::before { background: var(--d2); }
+
+        .day-3 .day-sidebar { background: var(--d3); }
+        .day-3 .section-label { color: var(--d3); }
+        .day-3 .steps-list li::before { background: var(--d3); }
+
+        .day-4 .day-sidebar { background: var(--d4); }
+        .day-4 .section-label { color: var(--d4); }
+        .day-4 .steps-list li::before { background: var(--d4); }
+
+        .day-5 .day-sidebar { background: var(--d5); }
+        .day-5 .day-sidebar .day-hawaiian,
+        .day-5 .day-sidebar .day-number,
+        .day-5 .day-sidebar .day-english { color: var(--navy); }
+        .day-5 .section-label { color: var(--brown); }
+        .day-5 .steps-list li::before { background: var(--d5); color: var(--navy); }
+
+        .notes-section {
+            max-width: 900px;
+            margin: 0 auto 64px;
+            padding: 0 24px;
+        }
+
+        .notes-section h2 {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--navy);
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .note-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(30,48,87,0.06);
+        }
+
+        .note-card h3 {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .note-card p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== STUDENT VIEW ===== */
+        #student-view { min-height: 100vh; }
+
+        .slide-deck { display: flex; flex-direction: column; }
+
+        .slide-day-tabs {
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+        }
+
+        .slide-day-tab {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .slide-day-tab.active,
+        .slide-day-tab:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .slide-stage {
+            flex: 1;
+            min-height: calc(100vh - 120px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px 80px;
+            position: relative;
+            transition: background 0.4s ease;
+        }
+
+        .stage-d1 { background: var(--d1); }
+        .stage-d2 { background: var(--d2); }
+        .stage-d3 { background: var(--d3); }
+        .stage-d4 { background: var(--d4); }
+        .stage-d5 { background: var(--d5); }
+
+        .slide-day-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 8px;
+        }
+        .stage-d5 .slide-day-label { color: rgba(0,0,0,0.4); }
+
+        .slide-hawaiian {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+        .stage-d5 .slide-hawaiian { color: var(--navy); }
+
+        .slide-english {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.55);
+            font-style: italic;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .stage-d5 .slide-english { color: rgba(0,0,0,0.45); }
+
+        .slide-content {
+            max-width: 680px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .prompt-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+        .stage-d5 .prompt-text { color: var(--navy); }
+
+        .prompt-sub {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.65;
+        }
+        .stage-d5 .prompt-sub { color: rgba(0,0,0,0.55); }
+
+        .slide-nav {
+            position: absolute;
+            bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .slide-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .stage-d5 .slide-arrow { border-color: rgba(0,0,0,0.2); color: rgba(0,0,0,0.5); }
+
+        .slide-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.2); }
+        .slide-arrow:disabled { opacity: 0.25; cursor: default; }
+
+        .slide-counter {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.45);
+        }
+        .stage-d5 .slide-counter { color: rgba(0,0,0,0.35); }
+    </style>
+</head>
+<body>
+
+<div class="view-toggle">
+    <button class="toggle-btn active" onclick="setView('teacher')">Teacher View</button>
+    <button class="toggle-btn" onclick="setView('student')">Student View</button>
+</div>
+
+
+<!-- ===== TEACHER VIEW ===== -->
+<div id="teacher-view">
+
+    <header>
+        <div class="eyebrow">Kindergarten · Engineering & Design · Unit 1</div>
+        <h1>Scratch Jr</h1>
+        <div class="subtitle">5 Sessions · First Steps with iPad and Code</div>
+    </header>
+
+    <div class="meta-bar">
+        <div class="meta-item">
+            <span class="meta-label">Grade</span>
+            <span class="meta-value">Kindergarten</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Sessions</span>
+            <span class="meta-value">5 × 30 min</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Platform</span>
+            <span class="meta-value">Scratch Jr (iPad)</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Prior Knowledge</span>
+            <span class="meta-value">None — first coding experience</span>
+        </div>
+    </div>
+
+    <div class="overview">
+        <p>This is many students' first time coding — and for some, their first extended time with an iPad. The goal across all five sessions is not to cover features but to build confidence: with the device, with the app, and with the idea that they can make something move and tell a story. Sessions 1 and 2 are entirely exploratory. Sessions 3 and 4 introduce sequencing through guided storytelling. Session 5 puts students in the author's seat — they make a 4-part story that includes themselves, using the camera to take their own photo.</p>
+    </div>
+
+    <div class="day-nav">
+        <a href="#day1" class="nav-d1">1.1 · Hoʻomaka</a>
+        <a href="#day2" class="nav-d2">1.2 · Hana</a>
+        <a href="#day3" class="nav-d3">1.3 · Kaʻina</a>
+        <a href="#day4" class="nav-d4">1.4 · Moʻolelo</a>
+        <a href="#day5" class="nav-d5">1.5 · ʻO Wau Nō</a>
+    </div>
+
+    <div class="days-container">
+
+        <!-- 1.1 -->
+        <div class="day-card day-1" id="day1">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">1.1</span>
+                    <span class="day-hawaiian">Hoʻomaka</span>
+                    <span class="day-english">Begin</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>First Launch</h3>
+                    <p class="day-summary">Students get their iPads, find and install Scratch Jr, and spend most of the session in free exploration. The goal is comfort — with the device, with the app, and with the idea that pressing things and seeing what happens is exactly right.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>As students enter the room, direct them to place their iPad on the table with the nametag face up, then take a seat on the floor. Do not let students open iPads yet. This routine is the foundation — establish it on day one and keep it every session from here on.</li>
+                        <li>Once everyone is seated: "Today we're going to meet a new app called Scratch Jr. It's a place where you can make characters move and tell stories. There are no wrong answers today — your job is to try things and see what happens." Set the tone before anyone touches a screen.</li>
+                        <li>Hand out iPads and help students find or install Scratch Jr. If installing, walk through it together step by step — tap the App Store, search "Scratch Jr," tap Get, wait, open. Some students will need more time. Pair those who finish early with neighbors who are still installing.</li>
+                        <li>Open Scratch Jr together. Show students how to start a new project: tap the cat with the plus sign. Then step back. Give 10–12 minutes of completely free exploration. No instructions. Circulate and ask: "What happened when you did that?" and "What do you want to try next?"</li>
+                        <li>Gather attention. Ask two or three students to share one thing they discovered. Name what they found: "That's the motion block — it makes your character move." Connect their discoveries to vocabulary gently, without drilling.</li>
+                        <li>Close with iPad care: show how to close the app correctly, hold the iPad with two hands, and place it back in the correct spot. For kindergarteners, this routine is as important as anything else today.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>Install time is unpredictable.</strong> If possible, pre-install Scratch Jr before the session. If you can't, treat the installation as a lesson in itself — "this is how you get a new app."</p></div>
+                    <div class="tip-box"><p><strong>Do not teach blocks today.</strong> The temptation is to show students how things work. Resist it. Exploration builds curiosity. Instruction too early builds dependence. Let them find things first.</p></div>
+                    <div class="tip-box"><p><strong>Watch for iPad grip and posture.</strong> Many kindergarteners will hold the iPad at an awkward angle, tap too hard, or struggle with the home button. Address these physically and patiently — they affect everything in future sessions.</p></div>
+                    <div class="tip-box"><p><strong>Sharing discoveries is the close.</strong> Even one student showing something to the class makes every student feel like the session had a point. Three discoveries is plenty — keep it short so it stays exciting.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.2 -->
+        <div class="day-card day-2" id="day2">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">1.2</span>
+                    <span class="day-hawaiian">Hana</span>
+                    <span class="day-english">Do / Make</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Explore and Customize</h3>
+                    <p class="day-summary">Students return to Scratch Jr with a little more direction — today they find their character, change how it looks, and make it do something on purpose. Introduction to the paint editor and the idea that you can make things your own.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Quick recall before devices open: "Last time we explored Scratch Jr. What do you remember? What did you find?" Take 3–4 responses. Name the app, the character area, and the block area so students have words for what they already discovered.</li>
+                        <li>Open Scratch Jr together. Show students where to find the character library: tap the plus button below the stage to add a character. Look through the options together. "Who sees something they like? Who wants to make their own?" Point out the paint brush icon to enter the paint editor.</li>
+                        <li>Give students 8–10 minutes to choose or draw their character. Circulate and notice choices — ask "why did you pick that one?" or "what are you drawing?" Kindergarteners will have strong opinions about their characters. Honor that.</li>
+                        <li>Now introduce one intentional action: tap the yellow "motion" blocks, drag one to the programming area, and press the green flag. Show what happens. Let students copy that with their own character. Ask: "What happens if you put two blocks? What about three?"</li>
+                        <li>Close by asking students to name their character out loud — just say it to a neighbor. "Your character has a name. Next session, it's going to go on an adventure."</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The paint editor is a commitment.</strong> Students who enter it will stay there. Set a timer if needed: "Five minutes to design, then we come back together." The character design matters to them — don't rush it, but don't lose the whole session to it.</p></div>
+                    <div class="tip-box"><p><strong>One block, one discovery.</strong> The goal today is for every student to intentionally make something happen — to know that they did it on purpose. One motion block that works is worth more than five blocks they don't understand.</p></div>
+                    <div class="tip-box"><p><strong>Dragging blocks is harder than it looks.</strong> Small fingers, big blocks — some students will struggle to drag from the block tray to the programming area. Demonstrate slowly, and let students help each other. Peer modeling is often more effective than teacher modeling at this age.</p></div>
+                    <div class="tip-box"><p><strong>Save happens automatically,</strong> but name the project anyway. Tap the home button together and show students their project thumbnail. "That's yours. You made that." Ownership starts with seeing it on the screen.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.3 -->
+        <div class="day-card day-3" id="day3">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">1.3</span>
+                    <span class="day-hawaiian">Kaʻina</span>
+                    <span class="day-english">Sequence / Order</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Not All at the Same Time</h3>
+                    <p class="day-summary">Students discover that characters can wait for each other — one character finishes, then another begins. Introduction to the "send message" and "receive message" blocks as a way to create sequences across characters.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Open with a physical demo before touching iPads: stand two students at the front. "When I tap Student A's shoulder, they walk to the door. When they get there, they tap Student B's shoulder, and then Student B waves." Do it. Then: "That's what we're going to teach our characters to do today."</li>
+                        <li>Open Scratch Jr. Add two characters to the stage. Make Character 1 do a simple action — move or jump — then have it "send a message" using the yellow envelope block. Show students where to find it. Tap the envelope, choose a color (orange, for example).</li>
+                        <li>Now tap Character 2. Find the "receive message" block — it looks like an envelope too, but it's on the left side with the start blocks. Set it to the same color as the sent message. Add an action after it — Character 2 moves or makes a sound. Press the green flag. Watch what happens.</li>
+                        <li>Give students 10 minutes to try this with their own characters. Circulate and help with the color-matching step — that's where most students get stuck. Ask: "Which character goes first? What does it do? What happens after?"</li>
+                        <li>Share one or two working examples with the class. Ask the designer: "What does your first character do? What happens next?" Name the concept: "When one thing happens, then another thing happens. That's a sequence. That's how we tell stories."</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The color match is everything.</strong> If the send message and receive message blocks aren't the same color, nothing will happen. Show this deliberately: "What happens if they're different colors?" Let it fail on purpose, then fix it together.</p></div>
+                    <div class="tip-box"><p><strong>Two characters only.</strong> Do not introduce three characters with multiple messages today. One send, one receive, one sequence. Students who master that have learned something real.</p></div>
+                    <div class="tip-box"><p><strong>The physical demo at the start is not optional.</strong> Kindergarteners need to feel this concept in their bodies before they see it on a screen. The shoulder-tap exercise takes two minutes and pays off for the whole session.</p></div>
+                    <div class="tip-box"><p><strong>Connect to everyday life.</strong> "Does anyone have a little sibling or a pet? Do they wait for you to do something before they do something?" Messages are just a way of saying "your turn." They already know this idea.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.4 -->
+        <div class="day-card day-4" id="day4">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">1.4</span>
+                    <span class="day-hawaiian">Moʻolelo</span>
+                    <span class="day-english">Story</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Follow a Story</h3>
+                    <p class="day-summary">Three simple story prompts are shared with the class. Students choose one and follow the details to build it in Scratch Jr — a first experience with guided creation. The focus is on sequencing events and choosing a backdrop that fits.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Before iPads, tell the class three short story frames out loud. Keep them simple: "A cat walks across the beach, sees a fish, and jumps." "A bird flies to a tree, sits down, and sings." "A dog runs to a friend, stops, and says hello." Ask students to picture the story in their head first. Which one do they want to make?</li>
+                        <li>Show on the projector how to choose a backdrop: tap the blue landscape button at the bottom left of the stage. Pick one that fits the story. Students choose their own. Give this 2 minutes — it's a decision, not a project.</li>
+                        <li>Walk through building the story together using the class example. One character, three events: something happens, a message is sent, then something else happens. Students follow along on their iPads, building their own version. Move at a pace that keeps most of the class with you, then let faster students continue on their own.</li>
+                        <li>Circulate and ask students to tell you their story: "What happens first? What happens next? How does it end?" If a student can't answer, help them figure out what's missing before they add more blocks.</li>
+                        <li>Share two or three stories. After each one: "What happened first? What happened after?" Reinforce the language of beginning, middle, and end — not because they need the vocabulary, but because the structure is what a story is.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>Three choices, not thirty.</strong> Kindergarteners make better decisions with fewer options. Three specific story frames are much more effective than "make any story you want." Constraint helps them start.</p></div>
+                    <div class="tip-box"><p><strong>Tell the story first, build it second.</strong> Students who can narrate what they want to make before they open the app will build faster and with more purpose. Ask for the story out loud before iPads come out.</p></div>
+                    <div class="tip-box"><p><strong>The backdrop is part of the story.</strong> "Does your character live in the ocean or on land? Is it daytime or nighttime?" These aren't decorative choices — they're storytelling choices. Treat them that way.</p></div>
+                    <div class="tip-box"><p><strong>A two-event story is complete.</strong> Character moves, then character does something. That's a story. Don't push for complexity at the expense of clarity. A student who can tell and build a clear two-event sequence has done everything today requires.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1.5 -->
+        <div class="day-card day-5" id="day5">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">1.5</span>
+                    <span class="day-hawaiian">ʻO Wau Nō</span>
+                    <span class="day-english">This Is Me</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Make Your Own Story</h3>
+                    <p class="day-summary">Students create an original 4-part story that includes themselves. They use the camera character — the faceless sprite — to take their own photo and put themselves in the story. The unit closes with a gallery walk and sharing.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Introduce the challenge: "Today you're going to make a story — and you're going to be in it." Show students the faceless character in the character library — it's a blank human outline. Tap it to add it to the stage, then tap on it to edit it. Inside the paint editor, show the camera icon. Tap it to take a selfie. The photo becomes the character's face.</li>
+                        <li>Give students 3 minutes just to add themselves as a character and take their photo. Circulate and help with the camera — some students may need you to hold the iPad steady or help them tap the shutter. Make sure their face fills the frame.</li>
+                        <li>Now students plan their 4-part story. Ask them to tell you their story out loud before building: "You're in the story — what happens? What do you do? What happens next? How does it end?" Four events. They don't need paper — talking is planning enough for kindergarten.</li>
+                        <li>Build time: 12–15 minutes. Students build their story using everything from the unit — characters, motion, messages, backdrops. Circulate and ask about the story, not just the blocks. "What does your character do here?" "What happens after that?" Keep them connected to the narrative.</li>
+                        <li>Gallery walk to close: students leave their iPads on their desks and walk around to see each other's stories. Tap the green flag to see it run. No talking — just watching. Afterward: "Whose story did you see that you want to know more about?" Celebrate two or three specifically.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The selfie is the hook.</strong> Every kindergartener will want to do this, and the excitement carries the session. Make sure you demonstrate it clearly before students try on their own — the camera within the paint editor is not obvious to find.</p></div>
+                    <div class="tip-box"><p><strong>Four parts, not four scenes.</strong> Students don't need scene changes or multiple backdrops to tell a 4-part story. Four things happening in sequence on one backdrop is completely valid. Don't add complexity they don't need.</p></div>
+                    <div class="tip-box"><p><strong>Some students will make themselves the only character.</strong> That's a complete story. Some will add a friend, a pet, or a made-up creature. That's also complete. The constraint is "include yourself" — everything else is their choice.</p></div>
+                    <div class="tip-box"><p><strong>The gallery walk is the celebration.</strong> Protect the last 5 minutes for it even if projects aren't finished. An incomplete project that gets seen by the whole class is more valuable than a finished project that no one sees.</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end days-container -->
+
+    <div class="notes-section">
+        <h2>Facilitation Notes</h2>
+        <div class="notes-grid">
+            <div class="note-card">
+                <h3>On iPad Management</h3>
+                <p>Establish the entry routine in session 1 and repeat it every session without exception: students place their iPad on the table with the nametag face up, then sit on the floor. iPads stay closed until you give the signal. This two-step routine — iPad down, sit on the floor — keeps the room calm, gives you a clear moment to introduce the session, and builds the habit that the device waits for you, not the other way around.</p>
+            </div>
+            <div class="note-card">
+                <h3>On Letting Go of Coverage</h3>
+                <p>Scratch Jr has many features: backgrounds, sounds, speed controls, page turns, and more. This unit touches only what's needed to tell a story. Resist the urge to show everything. Students who feel confident with a few tools will explore the rest on their own. Students who are overwhelmed with too many tools will disengage.</p>
+            </div>
+            <div class="note-card">
+                <h3>On the Message System</h3>
+                <p>Sending and receiving messages is the central skill of this unit — it's how Scratch Jr creates sequences across characters. The color-matching step trips up almost every class the first time. Build in time to let it fail and recover. "Oops — the colors don't match. How do we fix it?" is more memorable than a demo that works perfectly on the first try.</p>
+            </div>
+            <div class="note-card">
+                <h3>On ʻŌlelo Hawaiʻi</h3>
+                <p>The session titles carry meaning that connects to what students are actually doing. Hoʻomaka means to begin — a first step, a new thing. Kaʻina means sequence or order — things happening one after another. Say the word, give the meaning, and return to it at the close. "Today we practiced kaʻina — things in order. Can you show me the order of your story?"</p>
+            </div>
+            <div class="note-card">
+                <h3>On Students Who Finish Fast</h3>
+                <p>Built-in extensions for every session: add a sound block, add a second character, change the backdrop to fit the story, or try making something go backwards. Students who exhaust these can start a second project. The goal is always "what do you want to make next?" — not waiting.</p>
+            </div>
+            <div class="note-card">
+                <h3>On the Selfie Session</h3>
+                <p>Session 1.5 requires the iPad camera. Test this before class — some school iPads have camera access restricted in apps. If the camera is unavailable, students can draw their own face in the paint editor instead. The principle is the same: the student puts themselves in the story.</p>
+            </div>
+            <div class="note-card">
+                <h3>Resources</h3>
+                <p>Official ScratchJr activity cards are available at <a href="https://www.scratchjr.org/teach/activities" target="_blank" style="color:var(--navy);font-weight:700;">scratchjr.org/teach/activities</a>. Use alongside the physical coding cards as in-session reference.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>Engineering & Design · E Ola! · Kindergarten · Unit 1</footer>
+
+</div><!-- end teacher-view -->
+
+
+<!-- ===== STUDENT VIEW ===== -->
+<div id="student-view">
+
+    <div class="slide-deck">
+        <div class="slide-day-tabs">
+            <button class="slide-day-tab active" onclick="goToDay(1)">1.1 · Hoʻomaka</button>
+            <button class="slide-day-tab" onclick="goToDay(2)">1.2 · Hana</button>
+            <button class="slide-day-tab" onclick="goToDay(3)">1.3 · Kaʻina</button>
+            <button class="slide-day-tab" onclick="goToDay(4)">1.4 · Moʻolelo</button>
+            <button class="slide-day-tab" onclick="goToDay(5)">1.5 · ʻO Wau Nō</button>
+        </div>
+
+        <div class="slide-stage stage-d1" id="slide-stage">
+            <div class="slide-day-label" id="slide-day-label">1.1</div>
+            <div class="slide-hawaiian" id="slide-hawaiian">Hoʻomaka</div>
+            <div class="slide-english" id="slide-english">Begin</div>
+            <div class="slide-content" id="slide-content"></div>
+            <div class="slide-nav">
+                <button class="slide-arrow" id="btn-prev" onclick="changeSlide(-1)">←</button>
+                <span class="slide-counter" id="slide-counter"></span>
+                <button class="slide-arrow" id="btn-next" onclick="changeSlide(1)">→</button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end student-view -->
+
+
+<script>
+    function setView(view) {
+        document.getElementById('teacher-view').style.display = view === 'teacher' ? 'block' : 'none';
+        document.getElementById('student-view').style.display = view === 'student' ? 'block' : 'none';
+        document.querySelectorAll('.toggle-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', (view === 'teacher' && i === 0) || (view === 'student' && i === 1));
+        });
+        if (view === 'student') renderSlide();
+    }
+
+    const days = [
+        {
+            id: '1.1',
+            hawaiian: 'Hoʻomaka', english: 'Begin',
+            stageClass: 'stage-d1',
+            prompts: [
+                { text: 'Open Scratch Jr.', sub: 'Find the app on your iPad. Tap the cat with the plus sign to start a new project.' },
+                { text: 'Try everything.', sub: 'Tap blocks. Drag things. Press the green flag. There are no wrong answers today — just find out what happens.' },
+                { text: 'What did you discover?', sub: 'Tell a neighbor one thing you found. What did it do? What did you try?' },
+                { text: 'Take care of your iPad.', sub: 'Two hands. Close the app when we\'re done. Place it back carefully.' }
+            ]
+        },
+        {
+            id: '1.2',
+            hawaiian: 'Hana', english: 'Do / Make',
+            stageClass: 'stage-d2',
+            prompts: [
+                { text: 'Pick your character.', sub: 'Tap the plus button to add a character. Find one you like — or tap the paintbrush to draw your own.' },
+                { text: 'Give your character a name.', sub: 'Tell your neighbor what your character\'s name is. It\'s going on an adventure soon.' },
+                { text: 'Make it move on purpose.', sub: 'Find a yellow motion block. Drag it to the programming area. Press the green flag. Did it work?' },
+                { text: 'What else can it do?', sub: 'Try two blocks. Try three. What happens when you put them in a different order?' }
+            ]
+        },
+        {
+            id: '1.3',
+            hawaiian: 'Kaʻina', english: 'Sequence / Order',
+            stageClass: 'stage-d3',
+            prompts: [
+                { text: 'Add a second character.', sub: 'Tap the plus button to add someone new to your stage. Who will be in your story with your first character?' },
+                { text: 'Send a message.', sub: 'At the end of Character 1\'s blocks, add a yellow envelope block. Pick a color for the message.' },
+                { text: 'Receive the message.', sub: 'Tap Character 2. Add a receive block — match the same color. Then add what Character 2 does.' },
+                { text: 'Press the green flag.', sub: 'Does Character 1 go first? Does Character 2 wait? If not — check the colors. Do they match?' },
+                { text: 'Tell your neighbor the order.', sub: '"First ___ happens. Then ___ happens." That\'s kaʻina — things in order.' }
+            ]
+        },
+        {
+            id: '1.4',
+            hawaiian: 'Moʻolelo', english: 'Story',
+            stageClass: 'stage-d4',
+            prompts: [
+                { text: 'Choose your story.', sub: 'Which one do you want to make? A cat at the beach. A bird in a tree. A dog meeting a friend. Pick one.' },
+                { text: 'Pick a backdrop.', sub: 'Tap the blue landscape button. Find a place that fits your story. Where does it happen?' },
+                { text: 'Tell your story out loud first.', sub: 'Say it to a neighbor: "First ___ . Then ___ . Then ___ ." Three things. Say it before you build it.' },
+                { text: 'Build it.', sub: 'Make the first thing happen. Send a message. Make the next thing happen. Does it look like your story?' },
+                { text: 'Press the green flag and watch.', sub: 'Does your story play the way you planned? What would you change?' }
+            ]
+        },
+        {
+            id: '1.5',
+            hawaiian: 'ʻO Wau Nō', english: 'This Is Me',
+            stageClass: 'stage-d5',
+            prompts: [
+                { text: 'Put yourself in the story.', sub: 'Find the character with no face. Add it to your stage. Tap it to edit it. Find the camera icon and take your picture.' },
+                { text: 'Plan your 4-part story.', sub: 'You\'re in it. What happens? What do you do? What happens next? How does it end? Tell your neighbor before you build.' },
+                { text: 'Build your story.', sub: 'Use everything you know — motion, messages, backdrops. Make four things happen in order.' },
+                { text: 'Press the green flag.', sub: 'Watch your story from the beginning. Does it do what you planned? Is there anything you want to fix?' },
+                { text: 'Gallery walk.', sub: 'Leave your iPad on your desk. Walk around and tap the green flag on your classmates\' iPads. What stories did you see?' }
+            ]
+        }
+    ];
+
+    let currentDay = 0;
+    let currentSlide = 0;
+
+    function goToDay(dayNum) {
+        currentDay = dayNum - 1;
+        currentSlide = 0;
+        document.querySelectorAll('.slide-day-tab').forEach((tab, i) => {
+            tab.classList.toggle('active', i === currentDay);
+        });
+        renderSlide();
+    }
+
+    function changeSlide(dir) {
+        const total = days[currentDay].prompts.length;
+        currentSlide = Math.max(0, Math.min(total - 1, currentSlide + dir));
+        renderSlide();
+    }
+
+    function renderSlide() {
+        const day = days[currentDay];
+        const total = day.prompts.length;
+        const p = day.prompts[currentSlide];
+
+        document.getElementById('slide-stage').className = 'slide-stage ' + day.stageClass;
+        document.getElementById('slide-day-label').textContent = day.id;
+        document.getElementById('slide-hawaiian').textContent = day.hawaiian;
+        document.getElementById('slide-english').textContent = day.english;
+        document.getElementById('slide-content').innerHTML = `
+            <div class="slide-prompt">
+                <p class="prompt-text">${p.text}</p>
+                <p class="prompt-sub">${p.sub}</p>
+            </div>`;
+        document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + total;
+        document.getElementById('btn-prev').disabled = currentSlide === 0;
+        document.getElementById('btn-next').disabled = currentSlide === total - 1;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('student-view').style.display !== 'none') {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+        }
+    });
+
+    renderSlide();
+</script>
+</body>
+</html>

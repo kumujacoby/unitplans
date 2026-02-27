@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scratch — 2nd Grade Unit 4</title>
+    <style>
+        :root {
+            --navy: #1E3057;
+            --white: #FFFFFF;
+            --light-gray: #F0F0F0;
+            --gold: #C79756;
+            --brown: #906841;
+            --d1: #1E5C3A;
+            --d2: #8E3B1E;
+            --d3: #3B5C8E;
+            --d4: #6B3A8E;
+            --d5: #C79756;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-gray);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        .view-toggle {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .toggle-btn {
+            padding: 7px 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--white);
+            color: var(--navy);
+            border-color: var(--white);
+        }
+
+        #teacher-view { display: block; }
+        #student-view { display: none; }
+
+        header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 48px 32px 40px;
+            text-align: center;
+        }
+
+        header .eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        header .subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 0.05em;
+        }
+
+        .meta-bar {
+            background: var(--d1);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 16px 32px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item { text-align: center; }
+
+        .meta-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .meta-value { font-size: 0.9rem; font-weight: 600; }
+
+        .overview {
+            max-width: 760px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .overview p {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            color: var(--navy);
+            opacity: 0.85;
+        }
+
+        .day-nav {
+            max-width: 900px;
+            margin: 0 auto 32px;
+            padding: 0 24px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .day-nav a {
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--white);
+            transition: opacity 0.15s;
+        }
+
+        .day-nav a:hover { opacity: 0.8; }
+        .nav-d1 { background: var(--d1); }
+        .nav-d2 { background: var(--d2); }
+        .nav-d3 { background: var(--d3); }
+        .nav-d4 { background: var(--d4); }
+        .nav-d5 { background: var(--d5); color: var(--navy) !important; }
+
+        .days-container {
+            max-width: 900px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+            display: grid;
+            gap: 24px;
+        }
+
+        .day-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 14px rgba(30,48,87,0.09);
+        }
+
+        .day-header {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+        }
+
+        .day-sidebar {
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+        }
+
+        .day-number {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .day-hawaiian {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .day-english {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.65);
+            font-style: italic;
+        }
+
+        .day-title-block {
+            padding: 28px 32px;
+            border-left: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .day-title-block h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .day-summary {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: var(--navy);
+            opacity: 0.75;
+        }
+
+        .day-expanded {
+            border-top: 1px solid var(--light-gray);
+            padding: 28px 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .steps-list li {
+            counter-increment: steps;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--navy);
+            opacity: 0.85;
+        }
+
+        .steps-list li::before {
+            content: counter(steps);
+            min-width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .tip-box {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+        }
+
+        .tip-box p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        .tip-box strong { opacity: 1; }
+
+        .video-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--navy);
+            opacity: 0.45;
+            margin: 16px 0 8px;
+            display: block;
+        }
+
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background 0.15s;
+        }
+
+        .video-link:hover { background: #e0e0e0; }
+
+        .play-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #FF0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-size: 0.65rem;
+        }
+
+        .day-1 .day-sidebar { background: var(--d1); }
+        .day-1 .section-label { color: var(--d1); }
+        .day-1 .steps-list li::before { background: var(--d1); }
+
+        .day-2 .day-sidebar { background: var(--d2); }
+        .day-2 .section-label { color: var(--d2); }
+        .day-2 .steps-list li::before { background: var(--d2); }
+
+        .day-3 .day-sidebar { background: var(--d3); }
+        .day-3 .section-label { color: var(--d3); }
+        .day-3 .steps-list li::before { background: var(--d3); }
+
+        .day-4 .day-sidebar { background: var(--d4); }
+        .day-4 .section-label { color: var(--d4); }
+        .day-4 .steps-list li::before { background: var(--d4); }
+
+        .day-5 .day-sidebar { background: var(--d5); }
+        .day-5 .day-sidebar .day-hawaiian,
+        .day-5 .day-sidebar .day-number,
+        .day-5 .day-sidebar .day-english { color: var(--navy); }
+        .day-5 .section-label { color: var(--brown); }
+        .day-5 .steps-list li::before { background: var(--d5); color: var(--navy); }
+
+        .notes-section {
+            max-width: 900px;
+            margin: 0 auto 64px;
+            padding: 0 24px;
+        }
+
+        .notes-section h2 {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--navy);
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .note-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(30,48,87,0.06);
+        }
+
+        .note-card h3 {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .note-card p {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 20px;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== STUDENT VIEW ===== */
+        #student-view { min-height: 100vh; }
+
+        .slide-deck { display: flex; flex-direction: column; }
+
+        .slide-day-tabs {
+            background: var(--navy);
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 24px;
+            flex-wrap: wrap;
+        }
+
+        .slide-day-tab {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        .slide-day-tab.active,
+        .slide-day-tab:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .slide-stage {
+            flex: 1;
+            min-height: calc(100vh - 120px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px 80px;
+            position: relative;
+            transition: background 0.4s ease;
+        }
+
+        .stage-d1 { background: var(--d1); }
+        .stage-d2 { background: var(--d2); }
+        .stage-d3 { background: var(--d3); }
+        .stage-d4 { background: var(--d4); }
+        .stage-d5 { background: var(--d5); }
+
+        .slide-day-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 8px;
+        }
+        .stage-d5 .slide-day-label { color: rgba(0,0,0,0.4); }
+
+        .slide-hawaiian {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+        .stage-d5 .slide-hawaiian { color: var(--navy); }
+
+        .slide-english {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.55);
+            font-style: italic;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .stage-d5 .slide-english { color: rgba(0,0,0,0.45); }
+
+        .slide-content {
+            max-width: 680px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .prompt-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 20px;
+            letter-spacing: -0.01em;
+        }
+        .stage-d5 .prompt-text { color: var(--navy); }
+
+        .prompt-sub {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.65;
+        }
+        .stage-d5 .prompt-sub { color: rgba(0,0,0,0.55); }
+
+        .slide-video-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slide-video-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+        }
+        .stage-d5 .slide-video-label { color: rgba(0,0,0,0.4); }
+
+        .slide-video-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 50px;
+            padding: 16px 32px;
+            text-decoration: none;
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .slide-video-btn:hover { background: rgba(255,255,255,0.25); }
+
+        .stage-d5 .slide-video-btn {
+            border-color: rgba(0,0,0,0.2);
+            color: var(--navy);
+            background: rgba(0,0,0,0.08);
+        }
+        .stage-d5 .slide-video-btn:hover { background: rgba(0,0,0,0.15); }
+
+        .slide-video-btn .yt-icon {
+            width: 36px;
+            height: 36px;
+            background: #FF0000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .slide-nav {
+            position: absolute;
+            bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .slide-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .stage-d5 .slide-arrow { border-color: rgba(0,0,0,0.2); color: rgba(0,0,0,0.5); }
+
+        .slide-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.2); }
+        .slide-arrow:disabled { opacity: 0.25; cursor: default; }
+
+        .slide-counter {
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.45);
+        }
+        .stage-d5 .slide-counter { color: rgba(0,0,0,0.35); }
+    </style>
+</head>
+<body>
+
+<div class="view-toggle">
+    <button class="toggle-btn active" onclick="setView('teacher')">Teacher View</button>
+    <button class="toggle-btn" onclick="setView('student')">Student View</button>
+</div>
+
+
+<!-- ===== TEACHER VIEW ===== -->
+<div id="teacher-view">
+
+    <header>
+        <div class="eyebrow">2nd Grade · Engineering & Design · Unit 4</div>
+        <h1>Scratch — Creative Expression</h1>
+        <div class="subtitle">5 Sessions · Building on Prior Knowledge</div>
+    </header>
+
+    <div class="meta-bar">
+        <div class="meta-item">
+            <span class="meta-label">Grade</span>
+            <span class="meta-value">2nd Grade</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Sessions</span>
+            <span class="meta-value">5 × 30 min</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Platform</span>
+            <span class="meta-value">Scratch</span>
+        </div>
+        <div class="meta-item">
+            <span class="meta-label">Prior Knowledge</span>
+            <span class="meta-value">Events · Sprites · Motion · Looks · Sound</span>
+        </div>
+    </div>
+
+    <div class="overview">
+        <p>Students return to Scratch with their foundations already in place. This unit shifts focus from skills to <strong>voice</strong> — personal identity, storytelling, design for others, collaborative world-building, and a final free-choice showcase. Every project in Unit 4 starts with what a student wants to say, not which blocks to use. The <em>Create. Test. Improve.</em> cycle runs through all five sessions and is named explicitly in 4.5.</p>
+    </div>
+
+    <div class="day-nav">
+        <a href="#day1" class="nav-d1">4.1 · ʻO Wau Nō</a>
+        <a href="#day2" class="nav-d2">4.2 · Moʻolelo</a>
+        <a href="#day3" class="nav-d3">4.3 · Kiʻi</a>
+        <a href="#day4" class="nav-d4">4.4 · Kaiāulu</a>
+        <a href="#day5" class="nav-d5">4.5 · Hoʻike</a>
+    </div>
+
+    <div class="days-container">
+
+        <!-- 4.1 -->
+        <div class="day-card day-1" id="day1">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">4.1</span>
+                    <span class="day-hawaiian">ʻO Wau Nō</span>
+                    <span class="day-english">This Is Me</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>About Me</h3>
+                    <p class="day-summary">Students create a personal introduction project — a self-portrait sprite in a personal setting with clickable elements that reveal something new each time. Closes with a gallery walk to build classroom community.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Two-minute paper sketch before Scratch opens: "Draw yourself. Draw one place you love. Write one thing someone in this class probably doesn't know about you." This is the content that goes in the project — collect ideas before the screen becomes a distraction.</li>
+                        <li>Students open Scratch and choose or create a sprite that feels like them. Set a backdrop that reflects a personal place — real or imagined. Ask: "Why did you choose that place? What does it say about you?"</li>
+                        <li>Add interactivity using "when this sprite clicked" and "say" or "think" blocks. Clicking different parts of the sprite or scene reveals something new about the student. Students decide what to show — a favorite thing, a fun fact, a pet's name. Demonstrate one example, then let them build their own.</li>
+                        <li>Challenge: use costumes or a variable to cycle through multiple facts so each click reveals something different. Walk through the idea with students who are ready; others stay with the simpler one-click version.</li>
+                        <li>Gallery walk: rotate through devices as a class. No hands — just reading and watching. Afterward: "What did you learn about someone that surprised you?" Name specific things. Celebrate what makes each student distinct.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>ʻO Wau Nō — this unit opens with identity.</strong> Every project choice a student makes in Unit 4 should be theirs. Your job is to support their idea, not redirect toward a cleaner or more expected version.</p></div>
+                    <div class="tip-box"><p><strong>Some students will be private.</strong> "My sprite likes to read" is as valid as something deeply personal. Never push for disclosure. The goal is voice, not confession.</p></div>
+                    <div class="tip-box"><p><strong>The gallery walk is community-building, not assessment.</strong> Protect time for it even if projects are unfinished. The act of seeing each other's work matters more than whether every sprite has three costumes.</p></div>
+                    <div class="tip-box"><p><strong>The cycling-facts challenge is optional.</strong> Students who reach it feel proud. Students who don't have still made a complete, meaningful project. Don't let the challenge become the standard.</p></div>
+                    <span class="video-label">Reference video</span>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=zM9MYI6bVMk" target="_blank">
+                        <span class="play-icon">▶</span>
+                        Watch on YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.2 -->
+        <div class="day-card day-2" id="day2">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">4.2</span>
+                    <span class="day-hawaiian">Moʻolelo</span>
+                    <span class="day-english">Story</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Make a Story</h3>
+                    <p class="day-summary">Students plan and animate a 3-scene story with a beginning, middle, and end using backdrop switching, broadcasts, and timed dialogue. The challenge: a surprise or twist at the end.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Storyboard first — 3 panels on paper: Beginning (who is here and where?), Middle (what happens or goes wrong?), End (how does it resolve?). Five minutes. Stick figures are perfect. Students who can name all three scenes are ready to open Scratch.</li>
+                        <li>Review backdrop switching quickly: "We've done this before — who can tell me how to change scenes?" Let students reconstruct the idea before you show it. Add three backdrops and name them clearly.</li>
+                        <li>Introduce or revisit broadcasts: "broadcast [scene2]" triggers "when I receive [scene2]" on any sprite — a signal that tells everyone when the next scene begins. Demo one transition together, then students build the rest.</li>
+                        <li>Add dialogue using "say ___ for ___ seconds" and "wait ___ seconds" for pacing. Circulate and ask: "What does your character say here? How long does it need to stay on screen?" Show what happens without waits — dialogue flashes and vanishes. Let them feel the difference.</li>
+                        <li>Challenge: add a surprise or twist — an unexpected character, a reversal, something the audience won't see coming. Share 2–3 stories as a class and ask: "What was the conflict? How did it resolve?"</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The conflict is the hardest part.</strong> Many students will write "my character goes to the beach and has fun." Ask: "What goes wrong? What does your character need that they don't have?" Even a small problem makes a story.</p></div>
+                    <div class="tip-box"><p><strong>The storyboard is a contract.</strong> Students who skip it and go straight to Scratch often make a beautiful scene 1 with no idea what comes next. Five minutes of sketching prevents fifteen minutes of stuck.</p></div>
+                    <div class="tip-box"><p><strong>A complete scene 1 is a win.</strong> A carefully crafted beginning with clear structure is more valuable than a rushed 3-scene project that doesn't make sense. Don't let "finishing" override crafting.</p></div>
+                    <div class="tip-box"><p><strong>Celebrate surprising story choices.</strong> A sea turtle looking for her ʻohana is more interesting than a cat going to the park. Students who pick unexpected characters make stories worth watching.</p></div>
+                    <span class="video-label">Reference video</span>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=uv8mbL-MC58" target="_blank">
+                        <span class="play-icon">▶</span>
+                        Watch on YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.3 -->
+        <div class="day-card day-3" id="day3">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">4.3</span>
+                    <span class="day-hawaiian">Kiʻi</span>
+                    <span class="day-english">Image / Character</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Make a Character Designer</h3>
+                    <p class="day-summary">Students use the costume editor to design an original character with multiple looks, then build clickable button sprites that trigger costume changes. The challenge: a randomize button for a surprise combination.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Open the costume editor together. Duplicate a costume and change one thing — color, accessory, hairstyle. Ask: "What would you want to change on a character?" Students create 3–5 distinct costumes. Give 8–10 minutes. Encourage variety: each one should look clearly different.</li>
+                        <li>Introduce the UI concept before building: "A user interface is everything the player can see and click. How do they know what to do? How do they know what each button does?" Let students think before they build.</li>
+                        <li>Build button sprites — each one triggers "switch costume to [costume name]" on the character sprite. This requires sprite-to-sprite communication via broadcasts. Walk through one example live, then students build the rest independently.</li>
+                        <li>Challenge: add a "Surprise!" button that uses "switch costume to [random costume]" to pick a random look. Students who reach this will want to show everyone — let that enthusiasm spread.</li>
+                        <li>Partner test: swap devices and try each other's designer without any explanation. Designers watch silently. Can the player figure it out? What confused them? Make one fix based on what you observed.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The costume editor is the creative heart of this session.</strong> Give it full time. Students who spend 10 minutes designing costumes they love will build a better UI to show them off. Don't rush toward the buttons.</p></div>
+                    <div class="tip-box"><p><strong>Sprite-to-sprite communication is the hard part.</strong> A button on one sprite triggering a costume change on a different sprite requires broadcasts. Walk through one complete example before students build independently.</p></div>
+                    <div class="tip-box"><p><strong>The UI conversation is worth having.</strong> "If I've never seen your project, how do I know what to click? Is your button labeled?" Even second graders can reason about user experience — and they'll apply it to everything they build from here.</p></div>
+                    <div class="tip-box"><p><strong>The randomize button is a small delight.</strong> It's a one-block addition with an outsized effect. Students who add it will show their project to everyone in the room.</p></div>
+                    <span class="video-label">Reference video</span>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=-3oCdNIeU_8" target="_blank">
+                        <span class="play-icon">▶</span>
+                        Watch on YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.4 -->
+        <div class="day-card day-4" id="day4">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">4.4</span>
+                    <span class="day-hawaiian">Kaiāulu</span>
+                    <span class="day-english">Community</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Make a Virtual Town</h3>
+                    <p class="day-summary">Students collaboratively plan and build a shared world. Each student codes one location — a backdrop with interactive sprites, sounds, and dialogue — and the class connects them into a navigable town.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Plan together before opening Scratch: "What does our ideal neighborhood need?" Build a class list on the board — market, beach, school, park, heiau, library, lo'i, fishing pond. Each student (or pair) claims one location. Map the order so everyone knows which locations are before and after theirs.</li>
+                        <li>Each student sets their backdrop — drawing it or choosing one — and adds at least 2 interactive sprites with dialogue and sound. "What does someone find here? What would a visitor hear?" Give 12–15 minutes of focused build time.</li>
+                        <li>Add navigation: a character moves with arrow keys (or clickable sprites), and when it reaches the edge, a broadcast triggers the next backdrop. Walk through the first transition together; students build their own after seeing the pattern.</li>
+                        <li>Coordinate between locations: do your broadcast labels match your neighbor's "when I receive" blocks? These coordination moments are real collaborative design. Don't solve them silently — bring both students in and let them figure it out.</li>
+                        <li>Play through the whole town as a class: one student navigates while everyone watches. Ask: "What does this town celebrate? What does it tell us about our community? Who lives here?"</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>Kaiāulu — this project works when students feel like they're building something together.</strong> The planning moment sets the tone. Let students negotiate their locations before anyone opens Scratch.</p></div>
+                    <div class="tip-box"><p><strong>The ahupuaʻa lens lives here.</strong> If you want to ground this in Hawaiian land stewardship, frame it as a community from the mountains to the sea — wao (forest), lo'i (taro), loko iʻa (fishpond), kai (ocean). Ask: "What does each place give to the others? What happens if one disappears?"</p></div>
+                    <div class="tip-box"><p><strong>The coordination challenge is a feature.</strong> When broadcast labels don't match across students, that's a real design problem to solve together. Don't fix it silently — it's the most valuable moment in the session.</p></div>
+                    <div class="tip-box"><p><strong>Protect the playthrough.</strong> Reserve at least 5 minutes to walk through the complete town as a class. That shared moment — seeing their world connected and working — is the memory students carry from this session.</p></div>
+                    <span class="video-label">Reference video</span>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=eekrc3Xs9Z0" target="_blank">
+                        <span class="play-icon">▶</span>
+                        Watch on YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.5 -->
+        <div class="day-card day-5" id="day5">
+            <div class="day-header">
+                <div class="day-sidebar">
+                    <span class="day-number">4.5</span>
+                    <span class="day-hawaiian">Hoʻike</span>
+                    <span class="day-english">Show / Demonstrate</span>
+                </div>
+                <div class="day-title-block">
+                    <h3>Combine and Show What You Know</h3>
+                    <p class="day-summary">Students choose their own project — game, story, art, or tool — pitch it in one sentence, and build using at least three skills from the year. Two work sessions with a Create. Test. Improve. log. Final share with a real audience.</p>
+                </div>
+            </div>
+            <div class="day-expanded">
+                <div>
+                    <span class="section-label">Step-by-Step</span>
+                    <ol class="steps-list">
+                        <li>Skills inventory on the board: list everything students have used this year — events, variables, broadcasts, costumes, pen, sounds, clones, backdrops, conditionals. "Which of these do you know well? Which would you like to use one more time?" Students circle three.</li>
+                        <li>One-sentence pitch before building: "I'm making a ___ that ___." The sentence must name the project type and what it does. Peer check: partners read each other's pitches and ask "does this make sense?" Students who can't say it clearly aren't ready to code it yet.</li>
+                        <li>Work day 1: build. Circulate with one question: "Which three skills are in your project right now?" Students missing one add it before the next session. This prevents projects that are one skill dressed up nicely.</li>
+                        <li>Work day 2: test and improve. Students write their CTI log — three sentences: "I built ___. I tested it and noticed ___. So I changed ___." One sentence each. Naming what changed and why is the whole point.</li>
+                        <li>Final share-out with an authentic audience: partner class, parents at a gallery walk, or a recorded demo video. Make the audience real — second graders rise to a genuine audience in ways they don't for a teacher alone.</li>
+                    </ol>
+                </div>
+                <div>
+                    <span class="section-label">Tips & Reminders</span>
+                    <div class="tip-box"><p><strong>The one-sentence pitch is a design tool.</strong> "I'm making a game where you click fish to earn points before the timer runs out" is a complete brief. "I'm making something fun" is not. Hold the standard gently but clearly.</p></div>
+                    <div class="tip-box"><p><strong>Three skills is the floor, not the ceiling.</strong> Students who use five or six skills thoughtfully are doing exactly what this session is for. Celebrate complexity that serves the idea.</p></div>
+                    <div class="tip-box"><p><strong>The CTI log doesn't need to be long.</strong> One sentence per prompt. The reflection habit matters more than the length. Students who can say "I changed the timer because it was too short" are thinking like designers.</p></div>
+                    <div class="tip-box"><p><strong>Make the audience real.</strong> Any authentic audience — a partner class, a family member, a recorded video — raises the stakes in a way that motivates students to finish and polish in ways a teacher deadline alone doesn't.</p></div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end days-container -->
+
+    <div class="notes-section">
+        <h2>Facilitation Notes</h2>
+        <div class="notes-grid">
+            <div class="note-card">
+                <h3>On This Unit's Purpose</h3>
+                <p>Students already know the mechanics. Unit 4 is about giving those mechanics a reason to exist. Every project should start with "what do I want to say?" not "what blocks should I use?" Keep the student's intention at the center of every conversation.</p>
+            </div>
+            <div class="note-card">
+                <h3>On Create. Test. Improve.</h3>
+                <p>Name the cycle in every session, not just 4.5. When a student fixes a bug — that's Improve. When they run their project and watch — that's Test. When they add a new block — that's Create. The cycle isn't a reflection form. It's a way of working that disappears when it's internalized.</p>
+            </div>
+            <div class="note-card">
+                <h3>On the Virtual Town (4.4)</h3>
+                <p>The most culturally rich project in this unit. A virtual Honolulu neighborhood, a virtual ahupuaʻa, or a reimagining of a place students love are all valid frames. If you use the ahupuaʻa frame, ask what each location gives and takes from the others — that reciprocity is the lesson underneath the lesson.</p>
+            </div>
+            <div class="note-card">
+                <h3>On ʻŌlelo Hawaiʻi</h3>
+                <p>The session titles are touchpoints, not decorations. Say the word, give the meaning, move on. Return at the end: "Moʻolelo means story. What story did you tell today?" The goal is for ʻōlelo Hawaiʻi to feel like it belongs here — because it does.</p>
+            </div>
+            <div class="note-card">
+                <h3>On Students Who Finish Fast</h3>
+                <p>Every session has a built-in challenge. A standing extension also works for most sessions: add a sound, make it two-player, add a win condition, or combine skills from two different sessions. Students who chase extensions often make the most interesting work in the room.</p>
+            </div>
+            <div class="note-card">
+                <h3>On Students Who Get Stuck</h3>
+                <p>The most effective intervention is a question, not a fix. "What do you want to happen?" then "What have you tried?" then "What block might be nearby?" Students who watch you fix their code learn nothing. Students who fix their own code with your guidance remember it.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>Engineering & Design · E Ola! · 2nd Grade · Unit 4</footer>
+
+</div><!-- end teacher-view -->
+
+
+<!-- ===== STUDENT VIEW ===== -->
+<div id="student-view">
+
+    <div class="slide-deck">
+        <div class="slide-day-tabs">
+            <button class="slide-day-tab active" onclick="goToDay(1)">4.1 · ʻO Wau Nō</button>
+            <button class="slide-day-tab" onclick="goToDay(2)">4.2 · Moʻolelo</button>
+            <button class="slide-day-tab" onclick="goToDay(3)">4.3 · Kiʻi</button>
+            <button class="slide-day-tab" onclick="goToDay(4)">4.4 · Kaiāulu</button>
+            <button class="slide-day-tab" onclick="goToDay(5)">4.5 · Hoʻike</button>
+        </div>
+
+        <div class="slide-stage stage-d1" id="slide-stage">
+            <div class="slide-day-label" id="slide-day-label">4.1</div>
+            <div class="slide-hawaiian" id="slide-hawaiian">ʻO Wau Nō</div>
+            <div class="slide-english" id="slide-english">This Is Me</div>
+            <div class="slide-content" id="slide-content"></div>
+            <div class="slide-nav">
+                <button class="slide-arrow" id="btn-prev" onclick="changeSlide(-1)">←</button>
+                <span class="slide-counter" id="slide-counter"></span>
+                <button class="slide-arrow" id="btn-next" onclick="changeSlide(1)">→</button>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end student-view -->
+
+
+<script>
+    function setView(view) {
+        document.getElementById('teacher-view').style.display = view === 'teacher' ? 'block' : 'none';
+        document.getElementById('student-view').style.display = view === 'student' ? 'block' : 'none';
+        document.querySelectorAll('.toggle-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', (view === 'teacher' && i === 0) || (view === 'student' && i === 1));
+        });
+        if (view === 'student') renderSlide();
+    }
+
+    const days = [
+        {
+            id: '4.1',
+            hawaiian: 'ʻO Wau Nō', english: 'This Is Me',
+            stageClass: 'stage-d1',
+            video: 'https://www.youtube.com/watch?v=zM9MYI6bVMk',
+            prompts: [
+                { text: 'Quick sketch — paper first.', sub: 'Draw yourself. Draw your favorite place. Write one thing someone in this class probably doesn\'t know about you. Two minutes. This is your project.' },
+                { text: 'Choose a sprite that feels like you.', sub: 'Pick one — or draw your own. Set a backdrop that shows a place you love. Why did you choose that place?' },
+                { text: 'Clicking reveals something new.', sub: 'Use "when this sprite clicked" + "say" or "think" blocks. Clicking different parts of your project tells the viewer something about you.' },
+                { text: 'What\'s something people probably don\'t know about you?', sub: 'That\'s your best "say" block. Add it.' },
+                { text: 'Gallery walk.', sub: 'Look at your classmates\' projects. Read each one. What did you learn about someone that surprised you?' }
+            ]
+        },
+        {
+            id: '4.2',
+            hawaiian: 'Moʻolelo', english: 'Story',
+            stageClass: 'stage-d2',
+            video: 'https://www.youtube.com/watch?v=uv8mbL-MC58',
+            prompts: [
+                { text: 'Storyboard first.', sub: 'Three panels on paper: Beginning (who is here?), Middle (what goes wrong?), End (how does it resolve?). Five minutes. Stick figures are perfect.' },
+                { text: 'What is the conflict?', sub: 'Every good story has a problem. Even a small one — a lost item, a misunderstanding, a hard choice. What goes wrong in your story?' },
+                { text: 'Build scene 1. Then broadcast to scene 2.', sub: '"Broadcast [scene2]" sends a signal. "When I receive [scene2]" is how sprites know to respond. Make one scene transition work before moving on.' },
+                { text: 'Characters speak with "say" and "wait."', sub: 'Without waits, dialogue disappears before anyone reads it. Try it without — then add waits. Feel the difference.' },
+                { text: 'Challenge: add a surprise at the end.', sub: 'An unexpected character, a twist, something the audience won\'t see coming. What would make your ending unforgettable?' }
+            ]
+        },
+        {
+            id: '4.3',
+            hawaiian: 'Kiʻi', english: 'Image / Character',
+            stageClass: 'stage-d3',
+            video: 'https://www.youtube.com/watch?v=-3oCdNIeU_8',
+            prompts: [
+                { text: 'Design your character.', sub: 'Open the costume editor. Duplicate a costume and change something — hair, color, outfit. Create 3–5 looks that are clearly different from each other.' },
+                { text: 'What is a user interface?', sub: 'Everything the player can see and click. How do they know what to do? How do they know what each button does?' },
+                { text: 'Build your buttons.', sub: 'Each button sprite triggers a different costume on the character. One example first — then build the rest.' },
+                { text: 'Add a "Surprise!" button.', sub: 'One button picks a random costume. How would you make that happen? Try it.' },
+                { text: 'Partner test — watch silently.', sub: 'Swap with a neighbor. Don\'t explain anything. Can they figure out your designer? What confused them? Make one fix.' }
+            ]
+        },
+        {
+            id: '4.4',
+            hawaiian: 'Kaiāulu', english: 'Community',
+            stageClass: 'stage-d4',
+            video: 'https://www.youtube.com/watch?v=eekrc3Xs9Z0',
+            prompts: [
+                { text: 'What does our community need?', sub: 'Market? Beach? School? Park? Lo\'i? Heiau? We\'re building a virtual town together. What location do you want to make?' },
+                { text: 'Build your location.', sub: 'Set your backdrop. Add at least 2 interactive sprites with dialogue and sound. What does someone find here? What would a visitor hear?' },
+                { text: 'Connect to the locations next to yours.', sub: 'Which backdrop comes before yours? Which comes after? Coordinate with your neighbors — do your broadcast labels match?' },
+                { text: 'What does your location give to the rest of the town?', sub: 'Every place in a community gives something. What does yours offer? What would the town be missing without it?' },
+                { text: 'Walk through the whole town together.', sub: 'One person navigates. Everyone watches. What does this community celebrate? Who lives here?' }
+            ]
+        },
+        {
+            id: '4.5',
+            hawaiian: 'Hoʻike', english: 'Show / Demonstrate',
+            stageClass: 'stage-d5',
+            prompts: [
+                { text: 'What have you learned this year?', sub: 'Events · Variables · Broadcasts · Costumes · Pen · Sounds · Clones. Which do you know well? Which do you want to use one more time? Pick three.' },
+                { text: 'Write your one-sentence pitch.', sub: '"I\'m making a ___ that ___." Name the project type and what it does. If you can\'t say it clearly, you\'re not ready to build it yet.' },
+                { text: 'Build. Which three skills are in your project right now?', sub: 'If you\'re missing one — add it before tomorrow. Your project must show at least three things you know how to do.' },
+                { text: 'Create. Test. Improve.', sub: '"I built ___. I tested it and noticed ___. So I changed ___." One sentence each. What did you change, and why?' },
+                { text: 'Time to share.', sub: 'You built this. You tested it. You improved it. Now show it to a real audience. What are you most proud of?' }
+            ]
+        }
+    ];
+
+    let currentDay = 0;
+    let currentSlide = 0;
+
+    function goToDay(dayNum) {
+        currentDay = dayNum - 1;
+        currentSlide = 0;
+        document.querySelectorAll('.slide-day-tab').forEach((tab, i) => {
+            tab.classList.toggle('active', i === currentDay);
+        });
+        renderSlide();
+    }
+
+    function changeSlide(dir) {
+        const day = days[currentDay];
+        const total = day.prompts.length + (day.video ? 1 : 0);
+        currentSlide = Math.max(0, Math.min(total - 1, currentSlide + dir));
+        renderSlide();
+    }
+
+    function renderSlide() {
+        const day = days[currentDay];
+        const hasVideo = !!day.video;
+        const total = day.prompts.length + (hasVideo ? 1 : 0);
+        const isVideoSlide = hasVideo && currentSlide === 0;
+
+        document.getElementById('slide-stage').className = 'slide-stage ' + day.stageClass;
+        document.getElementById('slide-day-label').textContent = day.id;
+        document.getElementById('slide-hawaiian').textContent = day.hawaiian;
+        document.getElementById('slide-english').textContent = day.english;
+
+        if (isVideoSlide) {
+            document.getElementById('slide-content').innerHTML = `
+                <div class="slide-video-slide">
+                    <span class="slide-video-label">Watch before we start</span>
+                    <a class="slide-video-btn" href="${day.video}" target="_blank">
+                        <span class="yt-icon">▶</span>
+                        Open Video
+                    </a>
+                </div>`;
+        } else {
+            const idx = hasVideo ? currentSlide - 1 : currentSlide;
+            const p = day.prompts[idx];
+            document.getElementById('slide-content').innerHTML = `
+                <div class="slide-prompt">
+                    <p class="prompt-text">${p.text}</p>
+                    <p class="prompt-sub">${p.sub}</p>
+                </div>`;
+        }
+
+        document.getElementById('slide-counter').textContent = (currentSlide + 1) + ' / ' + total;
+        document.getElementById('btn-prev').disabled = currentSlide === 0;
+        document.getElementById('btn-next').disabled = currentSlide === total - 1;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('student-view').style.display !== 'none') {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+        }
+    });
+
+    renderSlide();
+</script>
+</body>
+</html>
